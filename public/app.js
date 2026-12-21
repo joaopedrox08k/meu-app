@@ -419,6 +419,7 @@ function viewConfig() {
     const models = {}; $$('[data-m]').forEach((i) => { models[i.dataset.m] = i.value.trim(); });
     act(() => api('/api/settings', { method: 'PUT', body: { geminiApiKey: $('#sGem').value, oauthClientId: $('#sCid').value, oauthClientSecret: $('#sSec').value, youtubeApiKey: $('#sYk').value, demo: $('#sDemo').checked, produzirEmParalelo: $('#sPar').value, imagensEmParalelo: $('#sImg').value, uploadsPorDia: $('#sUp').value, models } }), 'Salvo').then(viewConfig);
   };
+  $('#sGem').addEventListener('focus', (e) => { if (e.target.value.includes('…')) e.target.value = ''; });
   $('#sList').onclick = async () => {
     try {
       const ms = await api('/api/models');
@@ -433,4 +434,42 @@ function viewConfig() {
 }
 
 const VIEWS = { ideias: viewIdeias, moldes: viewMoldes, producao: viewProducao, upload: viewUpload, estilos: viewEstilos, painel: viewPainel, config: viewConfig };
-refresh(true).then(() => setTab(tab)).catch((e) => toast(e.message, true));
+// Primeira vez sem chave: janela simples só para colar a chave do Gemini.
+function pedirChave() {
+  modal(`
+    <h1>Cole sua chave do Gemini</h1>
+    <p class="sub">1. Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, clique em <b>Create API key</b> e copie a chave (começa com <b>AIza</b>).<br>
+    2. Volte aqui e clique em <b>Colar a chave</b>. Depois clique em <b>Salvar</b>.</p>
+    <div class="stack">
+      <input id="kGem" placeholder="AIza..." autocomplete="off" spellcheck="false" style="font-size:16px;padding:12px">
+      <div class="row">
+        <button class="btn" id="kPaste">Colar a chave</button>
+        <button class="btn primary" id="kSave">Salvar</button>
+        <button class="btn sm" id="kLater" data-close>Agora não (modo demonstração)</button>
+      </div>
+      <div class="hint">Não cole a chave na janela preta: ela só mantém o app ligado. A chave fica salva só no seu computador.</div>
+    </div>`);
+  const inp = $('#kGem');
+  inp.focus();
+  $('#kPaste').onclick = async () => {
+    try {
+      const t = (await navigator.clipboard.readText()).trim();
+      if (!t) return toast('Nada copiado. Copie a chave no site do Google primeiro.', true);
+      inp.value = t;
+      if (!t.startsWith('AIza')) toast('Isso não parece uma chave do Gemini (deveria começar com AIza). Confira o que você copiou.', true);
+    } catch { inp.focus(); toast('O navegador não deixou colar automaticamente. Clique na caixa e aperte Ctrl+V.', true); }
+  };
+  $('#kLater').onclick = () => { sessionStorage.semChave = '1'; closeModal(); };
+  $('#kSave').onclick = async () => {
+    const k = inp.value.trim();
+    if (!k) return toast('Cole a chave na caixa antes de salvar.', true);
+    if (k.includes('…')) return toast('Apague a caixa e cole a chave inteira.', true);
+    const r = await act(() => api('/api/settings', { method: 'PUT', body: { geminiApiKey: k, demo: false } }), 'Chave salva! O app já pode usar o Gemini.');
+    if (r) { closeModal(); VIEWS[tab](); }
+  };
+}
+
+refresh(true).then(() => {
+  setTab(tab);
+  if (!S.settings.temGemini && !sessionStorage.semChave) pedirChave();
+}).catch((e) => toast(e.message, true));
