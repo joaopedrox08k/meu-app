@@ -204,7 +204,15 @@ app.post('/api/musicas', upload.single('musica'), wrap((req) => {
 
 const port = Number(process.env.PORT) || store.settings().port || 3333;
 store.updateSettings({ port });
-app.listen(port, '127.0.0.1', () => {
+const server = app.listen(port, '127.0.0.1', () => {
   Q.startWorkers();
   console.log(`\n  Fábrica Dark rodando em  http://localhost:${port}\n${G.isDemo() ? '  (modo demonstração: coloque sua chave do Gemini em Configurações)\n' : ''}`);
+});
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    console.log(`\n  A Fábrica Dark já está aberta em outra janela. Abra no navegador: http://localhost:${port}\n`);
+  } else {
+    console.error(e);
+  }
+  process.exit(1);
 });

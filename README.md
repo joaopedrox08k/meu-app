@@ -15,16 +15,22 @@ Tudo roda no **seu computador**. Você só paga o uso da API do Google Gemini, q
 
 ---
 
-## 1. Instalar
+## 1. Instalar (só uma vez)
 
-1. Instale o **Node.js 20 ou mais novo**: https://nodejs.org (botão "LTS").
-2. Baixe este projeto: no GitHub, clique em **Code → Download ZIP** e extraia a pasta.
-3. Abra a pasta e dê dois cliques em:
-   - **Windows:** `iniciar.bat`
-   - **Mac / Linux:** `iniciar.sh` (ou, no terminal: `npm install` e depois `npm start`)
-4. Abra no navegador: **http://localhost:3333**
+**Windows**
+1. Baixe o arquivo **fabrica-dark.zip** e extraia (botão direito → "Extrair tudo"). Deixe a pasta num lugar fixo, como `Documentos`.
+2. Abra a pasta e dê dois cliques em **`instalar.bat`**.
+   - Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo**.
+   - Se o Node.js não estiver instalado, o instalador instala sozinho. Depois é só fechar e dar dois cliques no `instalar.bat` de novo.
+3. No final aparece o atalho **"Fabrica Dark"** na área de trabalho, e o app abre no navegador.
 
-O FFmpeg (o editor de vídeo) já vem junto, não precisa instalar.
+**Mac**
+1. Instale o Node.js LTS em https://nodejs.org.
+2. Extraia o ZIP e dê dois cliques em **`instalar.command`** (se o Mac bloquear: botão direito → Abrir).
+
+**Para abrir depois:** use o atalho "Fabrica Dark" (Windows) ou `iniciar.command` (Mac). O painel abre em **http://localhost:3333**. Deixe a janela preta aberta enquanto o app produz e envia os vídeos; fechar a janela fecha o app.
+
+O FFmpeg (o editor de vídeo) é baixado junto, não precisa instalar.
 
 > Sem chave nenhuma, o app abre em **modo demonstração**: gera vídeos de teste com imagens coloridas e sem voz, só para você ver o fluxo funcionando.
 
