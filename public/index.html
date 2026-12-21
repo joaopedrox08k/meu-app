@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fábrica Dark</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">fábrica<span>dark</span></div>
+    <nav id="tabs">
+      <button data-tab="ideias">Ideias</button>
+      <button data-tab="moldes">Moldes</button>
+      <button data-tab="producao">Produção</button>
+      <button data-tab="upload">Upload</button>
+      <button data-tab="estilos">Estilos</button>
+      <button data-tab="painel">Painel</button>
+      <button data-tab="config">Configurações</button>
+    </nav>
+    <div class="top-right">
+      <span id="demoBadge" class="badge warn hidden">modo demonstração</span>
+      <span id="quotaBadge" class="badge"></span>
+    </div>
+  </header>
+  <main id="view"></main>
+  <div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-x" data-close>×</button><div id="modalBody"></div></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
